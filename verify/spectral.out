@@ -1,0 +1,11 @@
+U symmetric True  U J = 0 True  U conj(U) = 4I - J True
+V = [[0,1^T],[1,U]] True  V conj(V) = 4I True
+W^2 = 15 I - 2 W True  eigenvalues of W [np.float64(-5.0), np.float64(3.0)]
+random original member: at all 13 points A B = B (-I + 3W): True
+random flag member: at all 13 points A B = B (-I + 3W): True
+orig0 {-16.0: 207, 8.0: 390, 192.0: 1}
+orig1 {-16.0: 207, 8.0: 390, 192.0: 1}
+flag1 {-16.0: 207, 8.0: 390, 192.0: 1}
+flag2 {-16.0: 207, 8.0: 390, 192.0: 1}
+flag3 {-16.0: 207, 8.0: 390, 192.0: 1}
+random global member: equality links on the cells of each index form srg(117,36,15,9): True

@@ -1,0 +1,12 @@
+local four-cliques 75 by number of distinct indices {1: 15, 4: 60}
+max distinct-index four-cliques with a prescribed cell index at one position: 12
+opposite sums of C on every 4-set are 0,1,2: True  of F: True
+collineations (PGL(3,3) acting on points): 5616  frame bound 13*12*9*4 = 5616
+nonidentity collineations: fixed points <= 5, fixed lines <= 5, fixed flags <= 12, fixed vertices of the incidence graph <= 10; involutions 117
+largest centralizer of a nonidentity element of S5: 12
+admissible index permutations sigma: 60, a subgroup: True, equal to the alternating group A5: True
+sign changes (D1, D2) with D1 (2I-J) D2 a row/column permutation of 2I-J: [((1, 1, 1, 1, 1), (1, 1, 1, 1, 1)), ((-1, -1, -1, -1, -1), (-1, -1, -1, -1, -1))]
+cell maps preserving the parallel classes: 432 ; inducing the identity on directions: 18
+original family: 6^260/(5616*120*18^65) = 2^381.683
+flag family: discarded fraction <= 0.008125
+flag family: 0.991*120^52*6^260/(60^13*5616*120^13*18^65) = 2^581.156

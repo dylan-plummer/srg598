@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue!60!black,linkcolor=black]{hyperref}
+\usepackage{xcolor}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PG}{\mathrm{PG}(2,3)}
+\newcommand{\srg}{\operatorname{srg}}
+\newtheorem*{thm}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{document}
+\begin{center}
+{\LARGE A strongly regular graph on 598 vertices}\\[5pt]
+{\large Two edge colourings and the projective plane of order three}\\[3pt]
+{\small Construction note $\cdot$ 30 December 2026}
+\end{center}
+\begin{thm}
+There exist more than $2^{381}$ pairwise nonisomorphic strongly regular graphs with parameters $(598,192,56,64)$. None of the graphs constructed here is the point graph of a partial geometry $\mathrm{pg}(12,15,4)$.
+\end{thm}
+The parameters appear with a question mark in
+\href{https://aeb.win.tue.nl/graphs/srg/srgtab551-600.html}{Brouwer's table}.
+The construction uses a four-point edge colouring twice. Its role is to give a reflection of three symbols between different cells, while corresponding cells simply compare symbols for equality.
+
+\section*{1. Construction}
+Write $F$ for a proper edge colouring of $K_4$ by $\F$, and $C$ for the extension to five vertices obtained by joining a new vertex to all four in colour zero. We use the following arrays, with the new vertex first in $C$.
+\[
+ F=\begin{pmatrix}
+ -&0&1&2\\0&-&2&1\\1&2&-&0\\2&1&0&-
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ -&0&0&0&0\\
+ 0&-&0&1&2\\
+ 0&0&-&2&1\\
+ 0&1&2&-&0\\
+ 0&2&1&0&-
+ \end{pmatrix}.
+\]
+Take the 13 points of $\PG$ as a clique, called the core. At each line $i$ make a group of five disjoint nine-cliques, called cells, indexed by $x\in\{0,1,2,3,4\}$. Each cell is a copy of $\F^2$. Join every vertex of the group to the four points on $i$. There are $13+13\cdot5\cdot9=598$ vertices.
+
+For each line $i$, assign to its four points, in any fixed order, the four functions
+\[
+ u,\qquad v,\qquad u+v,\qquad u-v.
+\]
+Write $f_{ip}$ for the function assigned to $p\in i$. In each cell $x$ at $i$ and for each $p\in i$, independently choose a permutation $\pi_{ipx}$ of $\F$. The symbol at $p$ of a vertex $(i,x,u,v)$ is $\pi_{ipx}(f_{ip}(u,v))$. At each $p$ order the four incident lines.
+
+For two vertices in different groups $i,j$, let $p=i\cap j$. Let $r,s$ be the positions of $i,j$ at $p$, let $x,y$ be the cell indices and $a,b$ their symbols at $p$. Join the two vertices precisely when
+\[
+ \boxed{\quad x=y\ \text{ and }\ a=b\qquad\text{or}\qquad
+ x\ne y\ \text{ and }\ a+b=F_{rs}+C_{xy}.\quad}
+\]
+The last equation is in $\F$. The rule is symmetric. Each link between cells of different groups has valency three. The two vertex degrees are therefore
+$12+4\cdot45=192$ and $4+8+12\cdot5\cdot3=192$.
+
+\newpage
+\section*{2. The two small matrices}
+Set $\omega=\exp(2\pi\mathrm i/3)$. Let $U,V$ be obtained from $F,C$ respectively by replacing the diagonal dashes by zeros and the colours $t$ by $\omega^t$. Both are symmetric. Directly from the colourings,
+\[
+ UJ_4=0,\qquad U\overline U=4I_4-J_4,\qquad
+ V=\begin{pmatrix}0&\mathbf1^\top\\\mathbf1&U\end{pmatrix},
+ \qquad V\overline V=4I_5.
+\]
+Indeed two rows of $U$ have inner product $\omega+\omega^2=-1$ and each has squared norm three.
+
+At one core point consider the 20 incident cells, indexed by $(r,x)$. Represent a real function of sum zero on the three symbols by $a\mapsto\operatorname{Re}(z\omega^{-a})$, $z\in\C$. Matching by equality preserves $z$. Matching by $a+b=t$ sends $z$ to $\omega^t\bar z$. Thus the sum of all matches with the other three groups acts on $\C^{20}$ by the real-linear operator
+\[
+ Wz=Dz+Tz,\qquad D=(J_4-I_4)\otimes I_5,\qquad
+ Tz=(U\otimes V)\bar z .
+\]
+Since $DT=TD=-T$ and $T^2=(4I_4-J_4)\otimes 4I_5$, we obtain
+\[
+ \boxed{W^2=15I-2W}.
+\]
+The real eigenvalues of $W$ are therefore in $\{3,-5\}$. This calculation explains the use of both translations and reflections on the symbols.
+
+\section*{3. The full adjacency matrix}
+In a cell the sum-zero functions split orthogonally into four two-dimensional spaces of functions of its four symbols. This follows because two distinct forms take each ordered pair of values once, even after permuting the symbols. A link defined with one symbol annihilates the other three spaces. On its own space it acts by three times the symbol match.
+
+Hence the $65\cdot8$ cell contrasts split into 13 independent spaces of dimension 40, one for each core point, and adjacency on each space is $-I+3W$. This gives only the eigenvalues $8,-16$. Functions constant on cells and summing to zero among the five cells of each group, extended by zero on the core, give another 52 dimensions of eigenvalue eight.
+
+It remains to take the 13 point values and 13 group values. With $N$ the point by line incidence matrix, the action is
+\[
+ \begin{pmatrix}J-I&45N\\ N^\top&15J-7I\end{pmatrix}.
+\]
+On the two constant vectors this reduces to $\left(\begin{smallmatrix}12&180\\4&188\end{smallmatrix}\right)$, of eigenvalues $192,8$. On the two sum-zero spaces use $NN^\top=N^\top N=3I+J$ to obtain $(\theta+1)(\theta+7)=135$, again giving $8,-16$. This accounts for all 598 dimensions. The degree eigenvalue is simple, and therefore
+\[
+ (A-8I)(A+16I)=\frac{(192-8)(192+16)}{598}J=64J.
+\]
+The off-diagonal entries give 56 common neighbours on edges and 64 on nonedges. The multiplicities of $8,-16$ are $390,207$ respectively.
+
+\newpage
+\section*{4. The 13-cliques and the geometry question}
+A 13-clique with at least two core points is the core or a cell and its four core neighbours. Indeed two core points specify a unique group, in which a clique can meet only one cell.
+
+A 13-clique with just one core point $p$ must take three vertices in each of the four groups at $p$, since a link has valency three in any other cell. It takes one whole symbol class per group. The four cell indices are either all equal or all distinct. If a repeated index occurs, its two symbols agree, and a third group with a different index would require two equal colours incident to one vertex in $F$.
+
+There are 15 equal-index choices including the symbols. For distinct indices put $b_{rs}=F_{rs}+C_{x_r x_s}$. The six equations $a_r+a_s=b_{rs}$ have a unique solution exactly when the three opposite-edge sums of $b$ agree. This follows by solving a triangle first, then for the remaining symbol. On any four indices the three opposite sums in $C$ are a permutation of $0,1,2$, whether the new vertex occurs or not. The same holds in $F$. Of the 24 orders on a given four-set, 12 give constant combined sums, since each of the six permutations of the opposite pairs occurs four times and three work. This gives 60 more cliques per point. Even with a specified cell at one position, at most 12 distinct-index choices work, by the same argument with the other three positions.
+
+A 13-clique avoiding the core meets every group exactly once. Otherwise two of its vertices in a cell have a common symbol in exactly one direction. Every other group represented must pass through the corresponding point, giving at most four groups and at most three vertices in each if more than one group occurs. In a transversal, the four indices at each point are again constant or all distinct. A set of lines of one index containing two lines contains their full pencil. If it contains a further line, it contains every line, by taking the pencils joining that line to the first pencil in the dual plane. Two full pencils cannot be disjoint. Thus five indices cannot cover 13 lines unless one index covers all of them.
+
+Now take an exterior vertex and any different group. Its 12 neighbours in the four differently indexed cells of that group cannot be with it in a core-free 13-clique. Any 13-clique containing such a pair must contain the same core point, the intersection of the two groups' lines. In a partial geometry $\mathrm{pg}(12,15,4)$ each edge is in a unique geometry line of size 13. All 12 edges would force the same line through that core point and our vertex, impossible.
+
+\section*{5. Recognising the core}
+A core point belongs to $1+20+75=96$ cliques of size 13. An exterior vertex belongs to at most $1+4(1+12)+3=56$. For the last term, in a core-free transversal through a given vertex the cell index is fixed. At every core point the four symbols agree. The symbols are fixed on the given line. Choosing the symbol at one further point determines the four vertices on the lines through it, using two symbols per vertex. This determines all remaining symbols, giving at most three choices. Thus the core is intrinsic. So are the groups, by their core neighbours, and the cells, by connected components within the groups.
+
+\newpage
+\section*{6. Counting graphs}
+Fix all orders in the construction. There are $6^{260}$ choices of the ternary permutations. They give distinct labelled graphs. To see this, fix a point $p$ and compare two assignments giving the same graph. A change of symbols at $(r,x)$ is a permutation $g_{rx}$ of $\F$. The equality matches force all four changes at $x$ to agree, say with $g_x$. Each permutation is affine, $g_x(a)=e_xa+d_x$. The reflection matches force the slopes to be the same $e$ for all five cells. They also give
+\[
+ d_x+d_y=(1-e)(F_{rs}+C_{xy}) \qquad(x\ne y,\ r\ne s).
+\]
+Varying $r,s$ gives $e=1$, and all $d_x$ vanish. Apply this at each point.
+
+An isomorphism permutes the core by a collineation, with at most $13\cdot12\cdot9\cdot4=5616$ possibilities. Indeed the images of a projective frame determine it. For order three the three diagonal points of a quadrangle follow by intersection, and the remaining points follow by completing the six sides.
+
+Let $\sigma_i$ denote the permutation of the five cells at group $i$. For any pair of groups at $p$, the partitions into the three symbol classes are recovered by identical neighbourhoods across a link. Order the three classes in each cell. The signs of the resulting bijections give the $5$ by $5$ matrix $S=2I-J$, up to row and column sign changes. A change of ordering at a cell acts on a whole row or column. Since $SS^\top=S^\top S=4I+J$, any row or column signs taking $S$ to a row and column permutation of $S$ must be constant on each side. Their product is positive by row sums. Thus the matching of equal cell indices is intrinsic and all $\sigma_i$ coincide.
+
+Finally the vertex bijection of one cell must carry the four parallel classes to the four prescribed classes of the target. There are at most 18 possibilities. A linear map inducing a prescribed permutation of the four directions exists since $\mathrm{PGL}(2,3)$ acts faithfully and has order 24. After undoing it, preserving the coordinate partitions gives $(u,v)\mapsto(g(u),h(v))$. Both permutations are affine, and preserving the sum partition forces equal slopes. This gives $9\cdot2$ choices. The number of isomorphism classes is at least
+\[
+ \frac{6^{260}}{5616\cdot 120\cdot 18^{65}}=\frac{72^{65}}{5616\cdot120}>2^{381}.
+\]
+
+\section*{7. Two examples}
+The accompanying \texttt{construct.py} uses lexicographic projective coordinates with first nonzero entry one, incidence by dot product zero, and inherited orders on lines and pencils. The first example uses the identity labels. The second uses the choices in \texttt{twist598.txt}. Direct enumeration gives 1,046 and 1,041 cliques of size 13 respectively. The verifier reads graph6 and checks every pair without using the construction. The theorem above is independent of these computations.
+\end{document}

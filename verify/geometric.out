@@ -1,0 +1,5 @@
+orig0 over all (exterior vertex, other group): {14: 780, 15: 6240} -> min 14 > 11: True
+orig1 over all (exterior vertex, other group): {15: 7020} -> min 15 > 11: True
+flag1 over all (exterior vertex, other group): {15: 7020} -> min 15 > 11: True
+flag2 over all (exterior vertex, other group): {15: 7020} -> min 15 > 11: True
+flag3 over all (exterior vertex, other group): {15: 7020} -> min 15 > 11: True

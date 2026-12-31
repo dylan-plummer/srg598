@@ -1,0 +1,17 @@
+flag1.g6 31b59e65c90cd7c601bd275a355e16897dc4cd7f71ad42855ab7cc9296236539
+flag1.g6 598 vertices, degree 192, (adjacent, common neighbors) counts {(1, 56): 57408, (0, 64): 121095}
+13-cliques by direct enumeration 1041
+flag2.g6 38332a7501ed8ea0d5dc8ae0c5e1589efbcef9def8e58a1ea255eefe2bcb17fa
+flag2.g6 598 vertices, degree 192, (adjacent, common neighbors) counts {(1, 56): 57408, (0, 64): 121095}
+13-cliques by direct enumeration 1041
+flag3.g6 bb6e15a09d50867d96c99290099bfeaf930afbbf67f7fb274e157dafc5e1a652
+flag3.g6 598 vertices, degree 192, (adjacent, common neighbors) counts {(1, 56): 57408, (0, 64): 121095}
+13-cliques by direct enumeration 1041
+flag1.g6 [('11111', 54), ('1112', 22), ('113', 37), ('122', 23), ('14', 55), ('23', 46), ('5', 49)]
+group colors 13 centralizer 1
+flag2.g6 [('11111', 53), ('1112', 19), ('113', 32), ('122', 27), ('14', 70), ('23', 30), ('5', 55)]
+group colors 13 centralizer 1
+flag3.g6 [('11111', 57), ('1112', 14), ('113', 48), ('122', 28), ('14', 55), ('23', 30), ('5', 54)]
+group colors 13 centralizer 1
+twist598.g6 [('11111', 286)]
+group colors 1 centralizer 120

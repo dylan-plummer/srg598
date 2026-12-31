@@ -1,0 +1,7 @@
+orig0: rebuilt from the text with labels srg598.txt; srg True; identical to srg598.g6 and graphs/: True
+orig1: rebuilt from the text with labels twist598.txt; srg True; identical to twist598.g6 and graphs/: True
+flag1: rebuilt from the text with the build.py inputs; srg True; identical to flag1.g6 and graphs/: True
+flag2: rebuilt from the text with the build.py inputs; srg True; identical to flag2.g6 and graphs/: True
+flag3: rebuilt from the text with the build.py inputs; srg True; identical to flag3.g6 and graphs/: True
+random members (original family): 20/20 strongly regular (598,192,56,64)
+random members (flag family): 20/20 strongly regular (598,192,56,64)
