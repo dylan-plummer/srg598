@@ -1,0 +1,10 @@
+untwisted rule: local graph srg(64,18,2,6) True; W^2 = 15I - 2W True; 75 local 4-cliques off the frame (by number of distinct indices {1: 15, 4: 60}), per token [5]; link edges 450, in no 4-clique 0 (all of type index 0 - other, or distinct nonzero indices: True); |Aut| 138240, frame stabilizer 1440, pointwise 60; description group order 60 (fixes index 0: False, even: True)
+  untwisted: 96 four-cliques, every edge in exactly one -> collinearity graph of a GQ(3,5): True
+twisted rule: local graph srg(64,18,2,6) True; W^2 = 15I - 2W True; 27 local 4-cliques off the frame (by number of distinct indices {1: 15, 4: 12}), per token [1, 2]; link edges 450, in no 4-clique 288 (all of type index 0 - other, or distinct nonzero indices: True); |Aut| 288, frame stabilizer 288, pointwise 12; description group order 12 (fixes index 0: True, even: True)
+167 srg(64,18,2,6): graphs containing a frame [0, 11]; framed local graphs are {0: ['untwisted'], 11: ['twisted']}
+[11 s] twist1: 13 twisted points; trivial holonomies 286 (from the graph = from beta); rebuilt = graphs/twist1.g6 True; srg True; 13-cliques 422 by number of core points {0: 5, 1: 351, 4: 65, 13: 1}; core vertices in [48], exterior max 10; edges in no 13-clique 33696 (= 2592 x 13: True); |Aut| 4
+[13 s] twist2: 13 twisted points; trivial holonomies 53 (from the graph = from beta); rebuilt = graphs/twist2.g6 True; srg True; 13-cliques 417 by number of core points {1: 351, 4: 65, 13: 1}; core vertices in [48], exterior max 9; edges in no 13-clique 33696 (= 2592 x 13: True); |Aut| 1
+[16 s] twist3: 6 twisted points; trivial holonomies 52 (from the graph = from beta); rebuilt = graphs/twist3.g6 True; srg True; 13-cliques 753 by number of core points {1: 687, 4: 65, 13: 1}; core vertices in [48, 96], exterior max 18; edges in no 13-clique 15552 (= 2592 x 6: True); |Aut| 1
+all eight distributed graphs pairwise non-isomorphic (bliss canonical forms): True
+random members with random flag bijections and twists: 10/10 strongly regular
+Theorem 6.3: (1 - 15^-13)(6^13 - 1) 2^13 120^26 72^65 / 5616 = 2^614.77 > 2^614: True

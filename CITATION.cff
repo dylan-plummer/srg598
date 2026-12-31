@@ -5,8 +5,8 @@ authors:
   - family-names: Plummer
     given-names: Dylan
     orcid: "https://orcid.org/0000-0002-8901-5369"
-version: "1.0"
-doi: 10.5281/zenodo.25840582
+version: "1.1"
+doi: 10.5281/zenodo.25848264
 date-released: 2026-12-31
 license: CC-BY-4.0
 repository-code: "https://github.com/dylan-plummer/srg598"

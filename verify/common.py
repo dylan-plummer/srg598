@@ -43,8 +43,11 @@ def random_member(rng, flags=False):
     pi = [[[S3[rng.integers(6)] for x in range(5)] for r in range(4)] for p in range(13)]
     return beta, pi
 
-def build(beta, pi):
-    """Adjacency matrix (numpy int8) following the rule of Construction 2.1 with local indices beta."""
+def build(beta, pi, tau=None):
+    """Adjacency matrix (numpy int8) following the rule of Construction 2.1 with local indices beta.
+    tau (Section 6): tau[p] = -1 twists core point p (F_rs -> -F_rs in the links between index 0 and the other indices);
+    the default None is the untwisted construction of Theorem 1.1."""
+    tau = tau or [1] * 13
     A = np.zeros((N, N), dtype=np.int8)
     for a, b in combinations(range(13), 2): A[a, b] = A[b, a] = 1
     for i, L in enumerate(LINES):
@@ -66,7 +69,8 @@ def build(beta, pi):
         if i == j: continue
         p = (set(LINES[i]) & set(LINES[j])).pop()
         r, x, a = info(w, p); s, y, b = info(z, p)
-        if (x == y and a == b) or (x != y and (a + b - F[r][s] - C[x][y]) % 3 == 0):
+        e = tau[p] if 0 in (x, y) else 1
+        if (x == y and a == b) or (x != y and (a + b - e * F[r][s] - C[x][y]) % 3 == 0):
             A[w, z] = A[z, w] = 1
     return A
 

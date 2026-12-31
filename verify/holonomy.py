@@ -47,20 +47,21 @@ def holonomy_hist(M):
     comp = lambda a, b: tuple(b[a[x]] for x in range(5))         # first a then b
     return Counter(cyc(comp(comp(M[i, j], M[j, k]), M[k, i])) for i, j, k in combinations(range(13), 3))
 def pick(seed, i, bound): return int(hashlib.sha256(f'598/{seed}/{i}'.encode()).hexdigest(), 16) % bound
-results = open(FLAG + 'results.txt').read()
-for name, path in GRAPHS:
-    seed = int(name[4]) if name.startswith('flag') else None
-    H = holonomy_hist(matchings(read_graph6(path)))
-    line = f'{name}: from the graph {sorted(H.items())}'
-    if seed:
-        beta = [[tuple(S5[pick(seed, 4 * p + r, 120)]) for r in range(4)] for p in range(13)]
-        Md = {}
-        for i, j in combinations(range(13), 2):
-            p = (set(LINES[i]) & set(LINES[j])).pop(); bi = beta[p][PENCIL[p].index(i)]; bj = beta[p][PENCIL[p].index(j)]
-            Md[i, j] = tuple(bj.index(bi[x]) for x in range(5)); Md[j, i] = tuple(bi.index(bj[y]) for y in range(5))
-        Hd = holonomy_hist(Md)
-        line += f'; from the flag bijections: same {Hd == H}; in results.txt: {str(sorted(H.items())) in results}'
-        assert Hd == H and H['11111'] < 286 and str(sorted(H.items())) in results
-    else:
-        assert H == Counter({'11111': 286})
-    print(line)
+if __name__ == '__main__':
+    results = open(FLAG + 'results.txt').read()
+    for name, path in GRAPHS:
+        seed = int(name[4]) if name.startswith('flag') else None
+        H = holonomy_hist(matchings(read_graph6(path)))
+        line = f'{name}: from the graph {sorted(H.items())}'
+        if seed:
+            beta = [[tuple(S5[pick(seed, 4 * p + r, 120)]) for r in range(4)] for p in range(13)]
+            Md = {}
+            for i, j in combinations(range(13), 2):
+                p = (set(LINES[i]) & set(LINES[j])).pop(); bi = beta[p][PENCIL[p].index(i)]; bj = beta[p][PENCIL[p].index(j)]
+                Md[i, j] = tuple(bj.index(bi[x]) for x in range(5)); Md[j, i] = tuple(bi.index(bj[y]) for y in range(5))
+            Hd = holonomy_hist(Md)
+            line += f'; from the flag bijections: same {Hd == H}; in results.txt: {str(sorted(H.items())) in results}'
+            assert Hd == H and H['11111'] < 286 and str(sorted(H.items())) in results
+        else:
+            assert H == Counter({'11111': 286})
+        print(line)

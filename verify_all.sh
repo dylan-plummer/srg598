@@ -1,6 +1,7 @@
 #!/bin/bash
 # Run all checks; stop at the first failure.  About 3 minutes on one core.
 # FULL=1 adds the random-member sample of verify/random_members.py (about 15 minutes more).
+# SPENCE64 may point to E. Spence's file 64-18-2-6 (all srg(64,18,2,6)); verify/local.py then also runs Proposition 6.2(iii).
 # PY selects the interpreter (needs numpy and python-igraph; the original package checkers also use networkx).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -23,7 +24,7 @@ echo "== flag package: match.py reproduces the last eight lines of results.txt"
 (cd construct/from598_20261230/flag598 && $PY -B match.py 2>/dev/null | diff - <(tail -n 8 results.txt))
 echo "ok"
 
-for s in rebuild spectral count holonomy cliques geometric; do
+for s in rebuild spectral count holonomy cliques geometric local; do
   echo "== verify/$s.py"
   (cd verify && $PY -B "$s.py" > "$s.out" && cat "$s.out")
 done

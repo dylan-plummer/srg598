@@ -5,6 +5,9 @@
 \usepackage{amssymb,amsmath,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{tikz}
+\definecolor{cA}{HTML}{257DE0}\definecolor{cB}{HTML}{F47230}\definecolor{cC}{HTML}{00B894}
+\definecolor{halo}{HTML}{D9D9D9}\definecolor{band}{HTML}{EFEFEF}\definecolor{ink2}{HTML}{666666}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Strongly regular graphs with parameters (598,192,56,64) from the projective plane of order three},pdfauthor={Dylan Plummer}}
 \setlength{\emergencystretch}{1.5em}
@@ -14,6 +17,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{construction}[theorem]{Construction}
+\newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\F}{\mathbb F_3}
 \newcommand{\C}{\mathbb C}
@@ -34,7 +38,9 @@
 \begin{abstract}
 We construct strongly regular graphs with parameters $(598,192,56,64)$.
 The vertices are the points of $\PG$ and five copies of the affine plane $\F^2$ at each line; copies at lines through a common point are joined along parallel classes, by equality or by a reflection whose constant comes from two small edge-colorings.
+At each point the construction places the generalized quadrangle of order $(3,5)$.
 There are more than $2^{581}$ pairwise non-isomorphic such graphs with trivial automorphism group, and none of the graphs counted is the point graph of a partial geometry $\pg(12,15,4)$.
+A twist of the rule at some of the points, which replaces the quadrangle by the only other suitable $\srg(64,18,2,6)$, gives more than $2^{614}$ further graphs, none of which is such a point graph.
 \end{abstract}
 \maketitle
 
@@ -56,11 +62,52 @@ The construction uses the mechanism of the prolific constructions of Wallis \cit
 Here the copies are $\F^2$, and in the global family the equality links between the 13 cells of one index form an $\srg(117,36,15,9)$ of Wallis--Fon-Der-Flaass type from $\mathrm{AG}(2,3)$ and the Steiner system $S(2,4,13)$ (with the cells as cocliques).
 The reflection links fall outside \cite{Muz07}: around a triangle of cells three reflections compose to a reflection, not to the identity, and the identity $W^2=15I-2W$ of Lemma~\ref{lem:W} takes the place of the consistency conditions there.
 The core has no analogue in these constructions.
+
+At each core point the links form the generalized quadrangle of order $(3,5)$, so the graphs consist of thirteen copies of this quadrangle glued along $\PG$, in the way the polar graphs of rank three consist of copies of their residual quadrangles glued along a plane.
+Section~\ref{sec:local} shows this, and that exactly one other local rule works, a twist at index $0$, which gives more than $2^{614}$ further graphs, none of which is the point graph of a $\pg(12,15,4)$ (Theorem~\ref{thm:twist}).
 We are not aware of earlier graphs with these parameters or the complementary $(598,405,276,270)$; both are listed as open in \cite{Bro}.
 
 \section{The construction}
-Let $F$ be the one-factorization of $K_4$ on the \emph{positions} $\{0,1,2,3\}$ with colors in $\F$ given by $F_{01}=F_{23}=0$, $F_{02}=F_{13}=1$, $F_{03}=F_{12}=2$, and let $C$ be the coloring of $K_5$ on the \emph{indices} $\{0,\dots,4\}$ with $C_{0x}=0$ and $C_{xy}=F_{x-1,y-1}$ for $x,y\ge1$.
+Let $F$ be the one-factorization of $K_4$ on the \emph{positions} $\{0,1,2,3\}$ with colors in $\F$ given by $F_{01}=F_{23}=0$, $F_{02}=F_{13}=1$, $F_{03}=F_{12}=2$, and let $C$ be the coloring of $K_5$ on the \emph{indices} $\{0,\dots,4\}$ with $C_{0x}=0$ and $C_{xy}=F_{x-1,y-1}$ for $x,y\ge1$ (Figure~\ref{fig:colorings}).
 At each point $p$ of $\PG$ order the four lines through $p$; the position of $i\ni p$ is its place in this order.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,fill=white,inner sep=0pt,minimum size=13pt,font=\small},
+  lab/.style={fill=white,inner sep=1pt,font=\scriptsize},
+  e0/.style={draw=cA,line width=1.1pt}, e1/.style={draw=cB,line width=1.1pt,dashed},
+  e2/.style={draw=cC,line width=1.1pt,dash dot}]
+\begin{scope}
+\foreach \r in {0,1,2,3} \coordinate (P\r) at ({90-72*(\r+1)}:1.55);
+\draw[e1] (P0) -- node[lab,pos=0.22]{1} (P2);
+\draw[e1] (P1) -- node[lab,pos=0.78]{1} (P3);
+\draw[e0] (P0) -- node[lab]{0} (P1);
+\draw[e0] (P2) -- node[lab]{0} (P3);
+\draw[e2] (P0) -- node[lab]{2} (P3);
+\draw[e2] (P1) -- node[lab]{2} (P2);
+\foreach \r in {0,1,2,3} \node[v] at (P\r) {\r};
+\node[font=\small] at (0,-2.0) {$F$ on the positions};
+\end{scope}
+\begin{scope}[xshift=5.4cm]
+\foreach \x in {0,...,4} \coordinate (I\x) at ({90-72*\x}:1.55);
+\foreach \x in {1,...,4} \draw[halo,line width=4.5pt,line cap=round] (I0) -- (I\x);
+\draw[e1] (I1) -- node[lab,pos=0.22]{1} (I3);
+\draw[e1] (I2) -- node[lab,pos=0.78]{1} (I4);
+\draw[e0] (I1) -- node[lab]{0} (I2);
+\draw[e0] (I3) -- node[lab]{0} (I4);
+\draw[e2] (I1) -- node[lab]{2} (I4);
+\draw[e2] (I2) -- node[lab]{2} (I3);
+\draw[e0] (I0) -- node[lab]{0} (I1);
+\draw[e0] (I0) -- node[lab,pos=0.48]{0} (I2);
+\draw[e0] (I0) -- node[lab,pos=0.48]{0} (I3);
+\draw[e0] (I0) -- node[lab]{0} (I4);
+\foreach \x in {0,...,4} \node[v] at (I\x) {\x};
+\node[font=\small] at (0,-2.0) {$C$ on the indices};
+\end{scope}
+\end{tikzpicture}
+\caption{The colorings $F$ and $C$, with the color of each edge in $\F$. The color classes of $F$ are the three perfect matchings of $K_4$, and on the indices $1,2,3,4$, $C$ is a copy of $F$. The shaded pairs at index $0$ are those whose links use $-F_{rs}$ in the twisted rule of Section~\ref{sec:local}.}
+\label{fig:colorings}
+\end{figure}
 For each flag $(p,i)$ fix a linear form $f_{ip}$ on $\F^2$ so that the four forms at a line $i$ are $u,v,u+v,u-v$ in some order, for $w=(u,v)\in\F^2$; their level sets are the four parallel classes of $\F^2$.
 
 \begin{construction}\label{con:main}
@@ -188,10 +235,119 @@ Each labeled graph has at most $60^{13}$ descriptions, and each class at most $5
 classes.
 \end{proof}
 
+\section{The local quadrangle and a twist}\label{sec:local}
+For a core point $p$, the \emph{classes} at $p$ are the symbol classes at $p$ of the $20$ cells at $p$.
+Let $\Gamma_p$ be the graph on the four lines through $p$ and the $60$ classes at $p$ in which the lines are pairwise adjacent, a line is adjacent to the classes of its cells, the three classes of a cell are pairwise adjacent, and two classes in groups of distinct lines are adjacent if their vertices are.
+The lines form a 4-clique $L_p$ each of whose vertices has neighborhood $6K_3$.
+Below the links at $p$ may be any bijections between the classes of cells in distinct groups through $p$; let $W_p$ be their sum, acting on the $40$-dimensional space of functions on the classes with sum zero on each cell (so $W_p=W$ for Construction~\ref{con:main}).
+
+\begin{lemma}\label{lem:crit}
+$W_p^2=15I-2W_p$ if and only if $\Gamma_p$ is strongly regular with parameters $(64,18,2,6)$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the adjacency matrix of $\Gamma_p$.
+Every class at another position is adjacent to exactly one class of a given cell, so the space of $W_p$ is $M$-invariant and $M$ acts on it as $W_p-I$.
+On the complement, spanned by the lines and the cells, $M$ does not depend on the links: it is $2$ on functions constant on cells with sum zero over the cells of each line, and on the functions with value $\alpha_r$ at line $r$ and $\gamma_r$ on the classes at position $r$ it is $\begin{psmallmatrix}J-I&15I\\I&2I+5(J-I)\end{psmallmatrix}$, with eigenvalues $18,2$ on constants and $2,-6$ on sum-zero vectors.
+So the connected $18$-regular graph $\Gamma_p$ has eigenvalues $18,2,-6$ if and only if those of the symmetric operator $W_p$ are in $\{3,-5\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:local}
+\leavevmode
+\begin{enumerate}[label=(\roman*),nosep]
+\item For Construction~\ref{con:main}, $\Gamma_p$ is the collinearity graph of a generalized quadrangle of order $(3,5)$ with $L_p$ as a line. This quadrangle is unique, isomorphic to $T_2^*(O)$ for a hyperoval $O$ of $\mathrm{PG}(2,4)$ \cite{PT09}.
+\item In the \emph{twisted} rule at $p$, $F_{rs}$ is replaced by $-F_{rs}$ for indices $x\ne y$ with $0\in\{x,y\}$. It also satisfies $W_p^2=15I-2W_p$. The 4-cliques of $\Gamma_p$ disjoint from $L_p$ are the $15$ with equal indices and $12$ with indices $1,2,3,4$ (Figure~\ref{fig:tokens}); in particular no 4-clique contains adjacent classes of indices $0$ and $y\ne0$.
+\item Of the $167$ strongly regular graphs with parameters $(64,18,2,6)$ \cite{HS01,Spe}, exactly two contain a 4-clique whose vertices all have neighborhood $6K_3$: the collinearity graph of $T_2^*(O)$, whose $96$ lines form one orbit, and $\Gamma_p$ for the twisted rule, in which the 4-clique is unique. In both the stabilizer of the 4-clique induces $S_4$ on it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By Lemmas~\ref{lem:W} and~\ref{lem:crit}, $\Gamma_p$ is an $\srg(64,18,2,6)$.
+Since $\lambda=2$, an edge lies in at most one 4-clique, and a vertex outside a 4-clique is adjacent to at most one of its vertices.
+The 4-clique $L_p$, the $20$ cells with their lines and the $75$ cliques of Lemma~\ref{lem:local} contain $96\cdot6=576$ edges, all edges of $\Gamma_p$; and as the $4\cdot15$ edges leaving a 4-clique reach all $60$ other vertices, each of these is adjacent to exactly one vertex of it. So the $96$ cliques are the lines of a generalized quadrangle of order $(3,5)$.
+
+(ii) In the proof of Lemma~\ref{lem:W}, $T$ becomes $U\otimes V_1+\overline U\otimes V_0$, where $V_0$ is the part of $V$ in row and column $0$ and $V_1=V-V_0$.
+As $U\one=0$ and $U$ is symmetric, $V_1V_0=V_0\overline V_1=0$, so $T\overline T=(4I-J)\otimes(V_1\overline V_1+V_0^2)=(4I-J)\otimes V\overline V$, and $DT=TD=-T$ as before.
+In the proof of Lemma~\ref{lem:local}, the indices of a quadruple are still equal or distinct, and for four distinct indices including $0$ every pairing of the positions has exactly one pair containing the position of index $0$, so $F$ contributes $-F_{rs}+F_{tu}=0$ to each opposite sum, and the opposite sums are those of $C$, namely $0,1,2$; so there is no solution, and the indices $1,2,3,4$ give $12$ quadruples as before.
+
+(iii) In such a graph the other triangles at the vertices of the 4-clique are cells and, as $\lambda=2$, every other vertex is adjacent to exactly one vertex of each cell at another position; so the graph is $\Gamma_p$ for some links. The rest is a computation (\texttt{verify/local.py}).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[dt/.style={circle,fill=ink2,inner sep=0pt,minimum size=2.6pt},
+  qa/.style={circle,fill=cA,draw=white,line width=0.6pt,inner sep=0pt,minimum size=6.5pt},
+  qb/.style={rectangle,fill=cB,draw=white,line width=0.6pt,inner sep=0pt,minimum size=6pt},
+  la/.style={draw=cA,line width=0.9pt}, lb/.style={draw=cB,line width=0.9pt,dashed}]
+\fill[band] (6.72,0.27) rectangle (12.58,-0.27);
+\foreach \pan/\sh in {a/0, b/7.4} {
+\begin{scope}[xshift=\sh cm]
+  \foreach \r in {0,...,3} {
+    \node[font=\scriptsize] at (1.5*\r,0.55) {\r};
+    \foreach \x in {0,...,4} {
+      \draw[halo,rounded corners=2pt] (1.5*\r-0.6,-0.6*\x-0.21) rectangle (1.5*\r+0.6,-0.6*\x+0.21);
+      \foreach \a in {0,1,2} \node[dt] at (1.5*\r+0.34*\a-0.34,-0.6*\x) {};
+    }
+  }
+  \foreach \x in {0,...,4} \node[font=\scriptsize] at (-0.95,-0.6*\x) {\x};
+  \node[font=\scriptsize,anchor=south] at (2.25,0.72) {position};
+  \node[font=\scriptsize,rotate=90,anchor=south] at (-1.15,-1.2) {index};
+  % equal indices: index 2, symbol 1
+  \foreach \r [evaluate=\r as \s using int(\r+1)] in {0,1,2} \draw[la] (1.5*\r,-1.2) to[bend left=28] (1.5*\s,-1.2);
+  \foreach \r in {0,...,3} \node[qa] at (1.5*\r,-1.2) {};
+\end{scope}}
+% (a) distinct indices with index 0: tokens (0,0),(1,0),(4,1),(3,2)
+\draw[lb] (-0.34,0) -- (1.16,-0.6) -- (3,-2.4) -- (4.84,-1.8);
+\foreach \p in {(-0.34,0),(1.16,-0.6),(3,-2.4),(4.84,-1.8)} \node[qb] at \p {};
+% (b) twisted: tokens (1,0),(2,0),(4,0),(3,0)
+\begin{scope}[xshift=7.4cm]
+\draw[lb] (-0.34,-0.6) -- (1.16,-1.2) -- (2.66,-2.4) -- (4.16,-1.8);
+\foreach \p in {(-0.34,-0.6),(1.16,-1.2),(2.66,-2.4),(4.16,-1.8)} \node[qb] at \p {};
+\end{scope}
+\node[font=\small] at (2.25,-3.1) {(a) the rule};
+\node[font=\small] at (9.65,-3.1) {(b) the twisted rule};
+\end{tikzpicture}
+\caption{The tokens at a core point: four positions (columns), five indices (rows), and in each box the symbols $0,1,2$ of a cell, that is, its three classes. Each marked set of four classes is a 4-clique of $\Gamma_p$ disjoint from $L_p$: circles, equal indices and symbols ($15$ such cliques for both rules); squares, distinct indices. (a) The rule has $60$ cliques with distinct indices, $12$ for each four indices, and every class lies on five 4-cliques. (b) In the twisted rule only the $12$ on the indices $1,2,3,4$ remain, all with equal symbols; the shaded classes of index $0$ lie on no 4-clique with distinct indices.}
+\label{fig:tokens}
+\end{figure}
+
+\begin{theorem}\label{thm:twist}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item With arbitrary links at the core points, the graph of Construction~\ref{con:main} is strongly regular if and only if every $\Gamma_p$ is an $\srg(64,18,2,6)$, that is, if and only if at every core point the links are given by the rule or by the twisted rule for some $\beta$ and $\pi$.
+\item No member with a twisted point is the point graph of a $\pg(12,15,4)$.
+\item There are more than $2^{614}$ isomorphism classes of members with at least one twisted point, none isomorphic to a member of Construction~\ref{con:main}.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The proof of Theorem~\ref{thm:main}(a) uses the links only through $A|_{E_p}=-I+3W_p$; on the complement of the spaces $E_p$, $A$ does not depend on them. So the graph is strongly regular if and only if $W_p^2=15I-2W_p$ for all $p$, that is, by Lemma~\ref{lem:crit}, if and only if every $\Gamma_p$ is an $\srg(64,18,2,6)$.
+By Proposition~\ref{prop:local}(iii) there is then an isomorphism from $\Gamma_p$ to $\Gamma_p$ of the rule or of the twisted rule mapping $L_p$ to $L_p$ (the lines form one orbit, and the twisted 4-clique is unique), and, as the stabilizer induces $S_4$, line to line; it maps cells to cells and classes to classes, which defines $\beta_{pi}$ and $\pi_{pic}$.
+
+(b) Let $p$ be twisted and let $w,z$ be adjacent vertices in groups through $p$ whose tokens at $p$ have indices $0$ and $y\ne0$.
+By the structural statements of Proposition~\ref{prop:cliques}(i)--(iii), whose proofs only use that the links are bijections, a 13-clique containing $w$ and $z$ either has the single core point $p$ and gives a 4-clique of $\Gamma_p$ through the classes of $w$ and $z$, or is a transversal, whose four vertices in the groups through $p$ give such a 4-clique.
+By Proposition~\ref{prop:local}(ii) there is none, so the edge $wz$ lies in no 13-clique, while in a $\pg(12,15,4)$ every edge lies on a line, a 13-clique.
+
+(c) At a twisted point the argument of Lemma~\ref{lem:descr} gives $e\varepsilon_{xy}=\varepsilon_{\sigma x,\sigma y}$, where $\varepsilon_{xy}=-1$ for the twisted pairs; as these form a star, $e=1$ and $\sigma_p$ fixes $0$, and the transposition argument leaves a proper subgroup of $S_4$, of order at most $12$ (it is $A_4$).
+A labeled graph determines its twisted points, by the number of 4-cliques of $\Gamma_p$ disjoint from $L_p$ ($75$ or $27$), and the number of its descriptions depends only on them.
+So for each nonempty set $S$ of twisted points there are at least $120^{52}6^{260}/(60^{13-|S|}12^{|S|})$ labeled graphs, together at least $(6^{13}-1)\,120^{52}6^{260}/60^{13}$, and as in the proof of Theorem~\ref{thm:main}(c), since $\Gamma_p$ has at most $75$ such 4-cliques, at most a fraction $15^{-13}$ of them have a transversal.
+Without transversals the core is intrinsic: a core point lies in $21+75$ or $21+27$ cliques, a vertex outside it in at most $1+4\cdot5$, since a class lies in at most five 4-cliques of $\Gamma_p$ disjoint from $L_p$ (exactly five by (i) for the rule, and for the twisted rule one with equal indices and, by the proof of Lemma~\ref{lem:local}, at most three others).
+Such a member has $1041-48|S|<1041$ 13-cliques, while every member of Construction~\ref{con:main} has at least $1041$; and an isomorphism between two of them maps the graphs $\Gamma_p$ to each other, hence twisted points to twisted points, so as in the proof of Theorem~\ref{thm:main}(c) a class contains at most $5616\cdot120^{13}\cdot18^{65}$ labeled graphs. This gives at least
+\[
+(1-15^{-13})\,(6^{13}-1)\,\frac{2^{13}\,120^{26}\,72^{65}}{5616}>2^{614}
+\]
+classes.
+\end{proof}
+
+\begin{remark}
+The proof of Theorem~\ref{thm:main}(a) and Lemma~\ref{lem:crit} apply to $\mathrm{PG}(2,q)$ with $m$ copies of $\mathrm{AG}(2,q)$ at each line: the graph is strongly regular, with $v=(q^2+q+1)(1+mq^2)$, $k=q(q+1)(1+qm)$ and eigenvalues $q^2-1$ and $-(qm+1)$, if and only if every $\Gamma_p$ is strongly regular with parameters $((q+1)(qm+1),q(m+1),q-1,m+1)$, those of the collinearity graph of a generalized quadrangle of order $(q,m)$.
+The polar graphs of the polar spaces of rank three arise in this way, with a generator as the core and the residual quadrangles as $\Gamma_p$: $Q^+(5,q)$ ($m=1$), $Q(6,q)$ and $W(5,q)$ ($m=q$), $Q^-(7,q)$ ($m=q^2$), and $H(5,q^2)$ and $H(6,q^2)$ ($q^2$ in place of $q$, $m=q$ and $m=q^3$).
+For $q=3$ these have $m\in\{1,3,9\}$; Theorem~\ref{thm:main} is the case $m=5$.
+The parameter sets $(715,228,65,76)$ ($q=3$, $m=6$) and $(287,126,45,63)$ ($q=2$, $m=10$), open in \cite{Bro}, are not reached: they need an $\srg(76,21,2,7)$, which does not exist \cite{Hae93}, and an $\srg(63,22,1,11)$, which violates the absolute bound.
+\end{remark}
+
 \section{Examples}
-The repository contains five members in graph6 format, two global (\texttt{orig0}, \texttt{orig1}) and three with random flag bijections (\texttt{flag1}--\texttt{flag3}), and scripts that rebuild them from this text and check every computational statement above.
+The repository contains eight members in graph6 format: two global (\texttt{orig0}, \texttt{orig1}), three with random flag bijections (\texttt{flag1}--\texttt{flag3}), and three with twisted points (\texttt{twist1}: global with identity labels and all points twisted; \texttt{twist2}: random flag bijections, all points twisted; \texttt{twist3}: random flag bijections, six twisted points).
+It also contains scripts that rebuild them from this text and check every computational statement above.
 The 13-cliques were enumerated with igraph \cite{CN06}, and automorphism groups and canonical forms were computed with bliss \cite{JK07}.
-Every member has the $1+65+13\cdot75=1041$ cliques of types (i) and (ii) of Proposition~\ref{prop:cliques}; any further ones are transversals.
+Every member of Construction~\ref{con:main} has the $1+65+13\cdot75=1041$ cliques of types (i) and (ii) of Proposition~\ref{prop:cliques}, and a member with $t$ twisted points has $1041-48t$; any further ones are transversals.
 
 \begin{table}[ht]
 \centering
@@ -204,25 +360,33 @@ graph & 13-cliques & transversals & $|\Aut|$ & trivial holonomies\\
 \texttt{flag1} & 1041 & 0 & 1 & 54\\
 \texttt{flag2} & 1041 & 0 & 1 & 53\\
 \texttt{flag3} & 1041 & 0 & 1 & 57\\
+\texttt{twist1} & 422 & 5 & 4 & 286\\
+\texttt{twist2} & 417 & 0 & 1 & 53\\
+\texttt{twist3} & 753 & 0 & 1 & 52\\
 \bottomrule
 \end{tabular}
-\caption{The five examples, pairwise non-isomorphic. The last column counts the triples of groups, out of $\binom{13}{3}=286$, whose three equal-index matchings compose to the identity.}
+\caption{The eight examples, pairwise non-isomorphic. The last column counts the triples of groups, out of $\binom{13}{3}=286$, whose three equal-index matchings compose to the identity.}
 \end{table}
 
 \section*{Credit}
-GPT 6.3 Astra (OpenAI) found the construction, the flag extension and their proofs. Claude Opus 5.5 (Anthropic) produced the independent audits, the verification scripts and a first draft of this note. The author has verified every proof and every computational claim.
+GPT 6.3 Astra (OpenAI) found the construction, the flag extension and their proofs. Claude Opus 5.5 (Anthropic) found the local quadrangle and the twist of Section~\ref{sec:local} with their proofs, and produced the independent audits, the verification scripts and a first draft of this note. The author has verified every proof and every computational claim.
 
 \section*{Data availability}
-Graphs, construction packages and verification scripts are in the accompanying repository (\url{https://github.com/dylan-plummer/srg598}), archived at \href{https://doi.org/10.5281/zenodo.25840582}{doi:10.5281/zenodo.25840582}, under CC BY 4.0.
+The $167$ graphs $\srg(64,18,2,6)$ of Proposition~\ref{prop:local}(iii) are those of \cite{Spe}.
+Graphs, construction packages and verification scripts are in the accompanying repository (\url{https://github.com/dylan-plummer/srg598}), archived at \href{https://doi.org/10.5281/zenodo.25848264}{doi:10.5281/zenodo.25848264}, under CC BY 4.0.
 
 \begin{thebibliography}{99}
 \bibitem{Bos63} R.~C. Bose, Strongly regular graphs, partial geometries and partially balanced designs, \emph{Pacific J. Math.} \textbf{13} (1963), 389--419, \href{https://doi.org/10.2140/pjm.1963.13.389}{doi:10.2140/pjm.1963.13.389}.
-\bibitem{Bro} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab551-600.html}, accessed 31 December 2026.
+\bibitem{Bro} A.~E. Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, accessed 31 December 2026.
 \bibitem{BvM22} A.~E. Brouwer and H. Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia Math. Appl. 182, Cambridge University Press, 2022, \href{https://doi.org/10.1017/9781009057226}{doi:10.1017/9781009057226}.
 \bibitem{CN06} G. Cs\'ardi and T. Nepusz, The igraph software package for complex network research, \emph{InterJournal Complex Systems} 1695 (2006).
 \bibitem{FDF02} D.~G. Fon-Der-Flaass, New prolific constructions of strongly regular graphs, \emph{Adv. Geom.} \textbf{2} (2002), 301--306.
+\bibitem{Hae93} W.~H. Haemers, There exists no $(76,21,2,7)$ strongly regular graph, in \emph{Finite Geometry and Combinatorics} (F. De Clerck et al., eds.), London Math. Soc. Lecture Note Ser. 191, Cambridge University Press, 1993, 175--176.
+\bibitem{HS01} W.~H. Haemers and E. Spence, The pseudo-geometric graphs for generalized quadrangles of order $(3,t)$, \emph{European J. Combin.} \textbf{22} (2001), 839--845.
 \bibitem{JK07} T. Junttila and P. Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in \emph{Proc. ALENEX 2007}, SIAM, 2007, 135--149, \href{https://doi.org/10.1137/1.9781611972870.13}{doi:10.1137/1.9781611972870.13}.
 \bibitem{Muz07} M. Muzychuk, A generalization of Wallis--Fon-Der-Flaass construction of strongly regular graphs, \emph{J. Algebraic Combin.} \textbf{25} (2007), 169--187, \href{https://doi.org/10.1007/s10801-006-0030-7}{doi:10.1007/s10801-006-0030-7}.
+\bibitem{PT09} S.~E. Payne and J.~A. Thas, \emph{Finite Generalized Quadrangles}, 2nd ed., EMS Series of Lectures in Mathematics, European Mathematical Society, Z\"urich, 2009, \href{https://doi.org/10.4171/066}{doi:10.4171/066}.
+\bibitem{Spe} E. Spence, Strongly regular graphs on at most 64 vertices, \url{http://www.maths.gla.ac.uk/~es/srgraphs.php}, accessed 9 December 2026.
 \bibitem{Wal71} W.~D. Wallis, Construction of strongly regular graphs using affine designs, \emph{Bull. Austral. Math. Soc.} \textbf{4} (1971), 41--49, \href{https://doi.org/10.1017/S0004972700046244}{doi:10.1017/S0004972700046244}.
 \end{thebibliography}
 \end{document}
