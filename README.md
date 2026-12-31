@@ -9,7 +9,7 @@ Graphs, code and a preprint ([`note/srg598.pdf`](note/srg598.pdf)) by Dylan Plum
   - There are more than 2^581 pairwise non-isomorphic such graphs with trivial automorphism group.
   - There are more than 2^381 further ones in the global family (see below).
   - Both this parameter set and its complement (598,405,276,270) are listed as open in Brouwer's table.
-- **Not a partial geometry.** No graph of the global family, and no graph of the construction without a 13-clique disjoint from the core, is the point graph of a partial geometry pg(12,15,4). This covers both families counted above and all five distributed graphs.
+- **Not a partial geometry.** These are also the parameters of the point graph of a partial geometry pg(12,15,4), but no member in which some vertex outside the core lies in at most three 13-cliques disjoint from the core is such a point graph. This covers the global family, every member with fewer than 180 such cliques, both families counted above and all five distributed graphs.
 - **The construction.** There are 598 vertices:
   - the 13 points of PG(2,3), the *core*, which form a clique;
   - five 9-cliques (*cells*), each a copy of F3^2, at each of the 13 lines. Every vertex of a cell is joined to the four points of its line.

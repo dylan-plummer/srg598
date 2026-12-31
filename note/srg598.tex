@@ -48,7 +48,7 @@ These are also the parameters of the point graph of a partial geometry $\pg(12,1
 \item Every graph of Construction~\ref{con:main} is strongly regular with parameters $(598,192,56,64)$ and spectrum $192^1\,8^{390}\,(-16)^{207}$.
 \item The global family (identity flag bijections) contains more than $2^{381}$ isomorphism classes.
 \item There are more than $2^{581}$ isomorphism classes of members with trivial automorphism group, none isomorphic to a member of the global family.
-\item No member of the global family, and no member whose 13-cliques all meet the core, is the point graph of a $\pg(12,15,4)$.
+\item No member in which some vertex outside the core lies in at most three 13-cliques disjoint from the core is the point graph of a $\pg(12,15,4)$. This includes the global family and every member with fewer than $180$ such cliques, in particular all graphs counted in (b) and (c).
 \end{enumerate}
 \end{theorem}
 
@@ -61,7 +61,7 @@ We are not aware of earlier graphs with these parameters or the complementary $(
 \section{The construction}
 Let $F$ be the one-factorization of $K_4$ on the \emph{positions} $\{0,1,2,3\}$ with colors in $\F$ given by $F_{01}=F_{23}=0$, $F_{02}=F_{13}=1$, $F_{03}=F_{12}=2$, and let $C$ be the coloring of $K_5$ on the \emph{indices} $\{0,\dots,4\}$ with $C_{0x}=0$ and $C_{xy}=F_{x-1,y-1}$ for $x,y\ge1$.
 At each point $p$ of $\PG$ order the four lines through $p$; the position of $i\ni p$ is its place in this order.
-For each flag $(p,i)$ fix a linear form $f_{ip}$ on $\F^2$ so that the four forms at a line $i$ are $u,v,u+v,u-v$ in some order; their level sets are the four parallel classes of $\F^2$.
+For each flag $(p,i)$ fix a linear form $f_{ip}$ on $\F^2$ so that the four forms at a line $i$ are $u,v,u+v,u-v$ in some order, for $w=(u,v)\in\F^2$; their level sets are the four parallel classes of $\F^2$.
 
 \begin{construction}\label{con:main}
 The vertices are the 13 points of $\PG$ (the \emph{core}) and the triples $(i,c,w)$ with $i$ a line, $c\in\{0,\dots,4\}$ and $w\in\F^2$; the 45 triples with first entry $i$ form the \emph{group} of $i$, those with first entries $i,c$ a \emph{cell}.
@@ -125,7 +125,7 @@ Let $Q$ be a 13-clique.
 \item If $Q$ has two core points, it is the core or a cell with the four points of its line.
 \item If $Q$ has one core point $p$, it is $p$ and a symbol class of one cell in each group at $p$, with tokens as in Lemma~\ref{lem:local}; there are $75$ at each $p$.
 \item If $Q$ has no core point, it meets every group once (a \emph{transversal}); in the global family its thirteen cells have a common index.
-\item A core point lies in $1+20+75=96$ such cliques, a cell vertex in at most $1+4(1+12)+3=56$ in the global family and at most $53$ in a member without transversals. In these members the core, the groups and the cells are determined by the graph.
+\item A core point lies in $1+20+75=96$ such cliques. In the global family a vertex outside the core lies in at most three transversals, hence in at most $1+4(1+12)+3=56$ such cliques; in a member without transversals it lies in at most $53$. In these members the core, the groups and the cells are determined by the graph.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -133,26 +133,28 @@ Let $Q$ be a 13-clique.
 (ii) A cell vertex has three neighbors in a cell of another group, so $Q$ has three vertices, a symbol class, in each of the four groups at $p$.
 (iii) Two vertices of $Q$ in one cell have equal symbols at exactly one point $p$ of the line; every other group meeting $Q$ passes through $p$, and as in (ii) $|Q|\le12$.
 In the global family the indices at each point are equal or distinct by Lemma~\ref{lem:local}. So a class of lines of one index containing two lines contains their pencil, and if it contains a further line then every line, since each point of that line lies on two lines of the class. Two classes cannot both contain a pencil, so five classes cover at most $4+4=8$ lines unless one class covers all.
-(iv) A cell vertex $w$ lies in its cell clique, in at most $1+12$ cliques of type (ii) at each of its four core points, and, in the global family, in at most three transversals: these have the index of $w$, equal symbols at every point and the symbols of $w$ on its line, and the symbol at one further point determines the rest.
+(iv) A cell vertex $w$ lies in its cell clique, in at most $1+12$ cliques of type (ii) at each of its four core points, and, in the global family, in at most three transversals: these have the index of $w$, equal symbols at every point and the symbols of $w$ on its line, and the symbol at one further point determines the rest. Once the core is known, the four core neighbors of a vertex outside it form its line, which gives the groups, and the cells are the connected components of the groups.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}(d)]
-Let $w$ lie in the group of $i$, let $j\ne i$ and $p=i\cap j$.
-For a neighbor $z$ of $w$ in the group of $j$ lying in no transversal with $w$, every 13-clique through $w,z$ contains $p$.
-This holds for the $12$ neighbors of other indices in the global family, and for all $15$ when there are no transversals.
-In a partial geometry these edges would lie on the line through $w$ and $p$, which has only $11$ further points.
+Let $w$, in the group of $i$, lie in at most three transversals, and let $j\ne i$ and $p=i\cap j$.
+At most three of the $15$ neighbors of $w$ in the group of $j$ lie in a transversal with $w$.
+For each of the other twelve, every 13-clique through $w$ and $z$ contains a core point adjacent to both, that is $p$ (Proposition~\ref{prop:cliques}).
+In a partial geometry each edge lies on exactly one line, a 13-clique, so these twelve edges would all lie on the line through $w$ and $p$, which has only $11$ further points.
+In the global family every vertex outside the core lies in at most three transversals by Proposition~\ref{prop:cliques}(iv), and a member with fewer than $180$ transversals has such a vertex, since each transversal contains $13$ of the $585$ vertices outside the core and $13\cdot179<4\cdot585$.
+We do not know whether a member with many transversals can be the point graph of a $\pg(12,15,4)$.
 \end{proof}
 
 \section{Counting}
 For groups $i,j$ meeting at $p$, the symbol classes at $p$ are recovered as the vertices with equal neighborhoods in a cell of the other group.
 Ordering the three classes in each cell arbitrarily, the signs of the bijections between classes form the matrix $\Delta_1P(2I-J)Q\Delta_2$, with $P,Q$ permutation and $\Delta_1,\Delta_2$ diagonal sign matrices (equality is the identity, $a\mapsto t-a$ a transposition).
-Since $(2I-J)(2I-J)^\top=4I+J$, only $\Delta_1=\Delta_2=\pm I$ keep this form, so the bijection between the cells of $i$ and of $j$ by equal index at $p$ is determined by the graph.
+If $\Delta(2I-J)\Delta'$, with diagonal sign matrices $\Delta,\Delta'$, is a row and column permutation of $2I-J$, then its Gram matrix $\Delta(4I+J)\Delta$ equals $4I+J$, so $\Delta=\pm I$, and likewise $\Delta'=\pm I$; and $\Delta=-\Delta'$ would give $J-2I$, whose rows have four entries $+1$. So the sign correction is unique up to a global sign, and the positions of the entries $+1$ after it give the bijection between the cells of $i$ and of $j$ by equal index at $p$: it is determined by the graph.
 
 \begin{lemma}\label{lem:descr}
-If $(\beta,\pi)$ and $(\beta',\pi')$ give the same labeled graph, then at each point $p$ there is $\sigma_p$ with $\beta'_{pi}=\sigma_p\beta_{pi}$ for all $i\ni p$, and $\sigma_p$ lies in the group of permutations $\sigma$ for which $d_x+d_y=C_{\sigma x,\sigma y}-C_{xy}$ ($x\ne y$) has a solution $d\in\F^5$. This group is proper (in fact $A_5$), the solution is unique, and it determines $\pi'$ from $\pi$ at $p$. So a labeled graph has at most $60^{13}$ descriptions, and in the global family distinct $\pi$ give distinct graphs.
+If $(\beta,\pi)$ and $(\beta',\pi')$ give the same labeled graph, then at each point $p$ there is $\sigma_p$ with $\beta'_{pi}=\sigma_p\beta_{pi}$ for all $i\ni p$, and $\sigma_p$ lies in the group of permutations $\sigma$ for which $d_x+d_y=C_{\sigma x,\sigma y}-C_{xy}$ ($x\ne y$) has a solution $d\in\F^5$. This group is proper, hence of order at most $60$ (it is in fact $A_5$, by direct computation), the solution is unique, and it determines $\pi'$ from $\pi$ at $p$. So a labeled graph has at most $60^{13}$ descriptions, and in the global family distinct $\pi$ give distinct graphs.
 \end{lemma}
 \begin{proof}
-The symbol changes at $p$ are affine maps of $\F$; equality links make them depend only on the index, the reflection links force a common slope $e$ with $e(F_{rs}+C_{xy})+d_x+d_y=F_{rs}+C_{\sigma x,\sigma y}$, and since $F_{rs}$ takes all values, $e=1$.
+The symbol changes at $p$ are affine maps of $\F$ (every permutation of $\F$ is affine); equality links make them depend only on the index, the reflection links force a common slope $e$ with $e(F_{rs}+C_{xy})+d_x+d_y=F_{rs}+C_{\sigma x,\sigma y}$, and since $F_{rs}$ takes all values, $e=1$.
 Solutions for $\sigma,\tau$ combine to one for $\sigma\tau$.
 A transposition of two indices in $\{1,2,3,4\}$ fixes one opposite sum of $C$ on $\{1,2,3,4\}$ and swaps the other two, while $d$ would shift all three by $d_1+d_2+d_3+d_4$; so the group is proper.
 Three pairwise sums determine $d$ on a triangle, and $\sigma=\mathrm{id}$ forces $d=0$.
@@ -169,15 +171,17 @@ Choose all $\beta_{pi}$ and $\pi_{pic}$ independently and uniformly.
 By Lemma~\ref{lem:local}, at each point the four tokens of a candidate transversal are independent and uniform among $15$, so the expected number of transversals is $45^{13}(75/15^4)^{13}=15^{-13}$.
 The graph determines a \emph{matching system}: a five-set at each of the $26$ vertices of the incidence graph of $\PG$ and a bijection at each of its $52$ edges.
 A symmetry of it over the identity collineation is a relabeling that, propagated along a spanning tree, commutes with the $27$ independent uniform holonomies of the remaining edges; as nonidentity elements of $S_5$ have centralizers of order at most $12$, this has probability at most $119\cdot10^{-27}$.
-Otherwise a nontrivial symmetry group contains one of prime order $\ell$ over a collineation of order $\ell$, which fixes at most $5$ points, $5$ lines and $12$ flags (attained by homologies).
-Such a symmetry is given by at most $120^{26-16/\ell}$ choices of maps at the five-sets, and for each choice the at least $40/\ell$ orbits of non-fixed edges are consistent with probability at most $120^{-40(1-1/\ell)}$.
-Summing over the $117$ involutions and at most $5616$ collineations of odd prime order, the graph has a transversal or its matching system a nontrivial symmetry with probability less than
+Otherwise the symmetry group embeds in $\mathrm{PGL}(3,3)$, so if it is nontrivial it contains an element of prime order $\ell$ whose image is a collineation of the same order $\ell$; this fixes at most $5$ points, $5$ lines and $12$ flags (attained by homologies), so at most $f\le10$ of the $26$ vertices and at most $12$ of the $52$ edges of the incidence graph.
+A symmetry of order $\ell$ over it is given by a map at each fixed vertex (at most $120$ choices) and, on each orbit of $\ell$ vertices, by $\ell$ maps with product the identity ($120^{\ell-1}$ choices): at most $120^{f+(26-f)(1-1/\ell)}\le120^{26-16/\ell}$ choices.
+For each choice, every orbit of $\ell$ non-fixed edges, of which there are at least $40/\ell$, imposes $\ell-1$ conditions on independent uniform bijections, each of probability $1/120$; so the choice is consistent with probability at most $120^{-40(1-1/\ell)}$.
+This gives at most $120^{-2}$ per involution and at most $120^{-6}$ per collineation of odd prime order.
+Summing over the $117$ involutions and at most $5616$ other collineations, the graph has a transversal or its matching system a nontrivial symmetry with probability less than
 \[
 15^{-13}+119\cdot10^{-27}+117\cdot120^{-2}+5616\cdot120^{-6}<0.009.
 \]
 For the remaining choices the core is intrinsic, an automorphism induces a symmetry of the matching system, and an automorphism inducing the trivial one fixes every vertex by Lemma~\ref{lem:descr} with $\sigma=\mathrm{id}$; so these graphs are asymmetric.
 The global matching system has the constant relabelings as symmetries, so none of them is isomorphic to a global member (the core is intrinsic in both).
-With at most $60^{13}$ descriptions per labeled graph and at most $5616\cdot120^{13}\cdot18^{65}$ labeled graphs per class, there are at least
+Each labeled graph has at most $60^{13}$ descriptions, and each class at most $5616\cdot120^{13}\cdot18^{65}$ labeled graphs: unlike in (b), an isomorphism may permute the five cells of each of the 13 groups independently. So there are at least
 \[
 0.991\cdot\frac{120^{52}\,6^{260}}{60^{13}\cdot5616\cdot120^{13}\cdot18^{65}}=0.991\cdot\frac{2^{13}\,120^{26}\,72^{65}}{5616}>2^{581}
 \]
@@ -187,12 +191,13 @@ classes.
 \section{Examples}
 The repository contains five members in graph6 format, two global (\texttt{orig0}, \texttt{orig1}) and three with random flag bijections (\texttt{flag1}--\texttt{flag3}), and scripts that rebuild them from this text and check every computational statement above.
 The 13-cliques were enumerated with igraph \cite{CN06}, and automorphism groups and canonical forms were computed with bliss \cite{JK07}.
+Every member has the $1+65+13\cdot75=1041$ cliques of types (i) and (ii) of Proposition~\ref{prop:cliques}; any further ones are transversals.
 
 \begin{table}[ht]
 \centering
 \begin{tabular}{lrrrr}
 \toprule
-graph & 13-cliques & transversals & $|\Aut|$ & trivial holonomies (of 286)\\
+graph & 13-cliques & transversals & $|\Aut|$ & trivial holonomies\\
 \midrule
 \texttt{orig0} & 1046 & 5 & 4 & 286\\
 \texttt{orig1} & 1041 & 0 & 1 & 286\\
@@ -201,7 +206,7 @@ graph & 13-cliques & transversals & $|\Aut|$ & trivial holonomies (of 286)\\
 \texttt{flag3} & 1041 & 0 & 1 & 57\\
 \bottomrule
 \end{tabular}
-\caption{The five examples, pairwise non-isomorphic. The last column counts triples of groups whose three equal-index matchings compose to the identity.}
+\caption{The five examples, pairwise non-isomorphic. The last column counts the triples of groups, out of $\binom{13}{3}=286$, whose three equal-index matchings compose to the identity.}
 \end{table}
 
 \section*{Credit}
